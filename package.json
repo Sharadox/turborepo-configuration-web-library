@@ -3,7 +3,7 @@
   "version": "0.1.4",
   "description": "Shared Turborepo task configuration for Sharadox projects, written to turbo.json by a small command for libraries, Next.js applications and Node tools.",
   "private": false,
-  "license": "SEE LICENSE IN LICENCA.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
@@ -22,9 +22,8 @@
   },
   "files": [
     "distribution",
-    "LICENCA.md",
     "LICENSE.md",
-    "NOTICE.md",
+    "source/license",
     "llms.txt",
     "CHANGELOG.md"
   ],
