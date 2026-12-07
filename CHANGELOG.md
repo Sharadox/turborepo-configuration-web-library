@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/turborepo-configuration-web-library`, newest first.
 
+## 0.1.5
+
+Actions named by their verb: the tasks follow the scripts' new names, `documentation` → `documentation:build` and `development` → `development:start` (inputs, outputs and settings unchanged).
+
 ## 0.1.4
 
 Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only

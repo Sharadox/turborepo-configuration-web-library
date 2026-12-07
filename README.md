@@ -22,11 +22,11 @@ turbo.json
 
 ## Kinds
 
-| Kind                  | Code      | Tasks                                                                                                                                                                                  |
-| --------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `library`             | `source/` | `format:check`, `lint`, `type-check`, `test:unit` (caches `coverage/`), `test:benchmark` (never cached), `documentation`, `build` (`distribution/`, test files left out of its inputs) |
-| `next-js-application` | `src/`    | the same checks, `build` (`.next/`, `NEXT_PUBLIC_*` in the cache key), `test:end-to-end` (after `build`), `development` and `start` (persistent, never cached)                         |
-| `node`                | `source/` | the checks, without a build                                                                                                                                                            |
+| Kind                  | Code      | Tasks                                                                                                                                                                                        |
+| --------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `library`             | `source/` | `format:check`, `lint`, `type-check`, `test:unit` (caches `coverage/`), `test:benchmark` (never cached), `documentation:build`, `build` (`distribution/`, test files left out of its inputs) |
+| `next-js-application` | `src/`    | the same checks, `build` (`.next/`, `NEXT_PUBLIC_*` in the cache key), `test:end-to-end` (after `build`), `development:start` and `start` (persistent, never cached)                         |
+| `node`                | `source/` | the checks, without a build                                                                                                                                                                  |
 
 Every kind turns on signed remote caching (`remoteCache.signature`). Set `TURBO_TOKEN`, `TURBO_TEAM` and `TURBO_REMOTE_CACHE_SIGNATURE_KEY` to use it.
 
