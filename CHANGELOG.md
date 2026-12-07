@@ -17,3 +17,11 @@ A Next.js application's build waits for its type check: `next typegen` writes in
 ## 0.1.2
 
 End-to-end tests receive PORT, so several CI runners on one machine each use their own port.
+
+## 0.1.1
+
+- American English; engines follows the Node.js LTS (#1)
+
+## 0.1.0
+
+- Start turborepo-configuration-web-library (0.1.0)
