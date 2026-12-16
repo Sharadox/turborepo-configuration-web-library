@@ -9,9 +9,18 @@ describe("turborepoConfiguration", () => {
     const configuration = turborepoConfiguration(kind);
     expect(configuration.remoteCache).toEqual({ signature: true });
     expect(Object.keys(configuration.tasks)).toEqual(
-      expect.arrayContaining(["format:check", "lint", "type-check", "test:unit", "test:benchmark", "documentation"]),
+      expect.arrayContaining([
+        "format:check",
+        "lint",
+        "type-check",
+        "test:unit",
+        "test:benchmark",
+        "documentation:build",
+      ]),
     );
     expect(configuration.tasks["test:unit"]!.outputs).toEqual(["coverage/**"]);
+    expect(configuration.tasks["documentation:build"]!.outputs).toEqual(["documentation/**"]);
+    expect(configuration.tasks.documentation).toBeUndefined();
   });
 
   test("a library builds source/ into distribution/, ignoring tests", () => {
@@ -37,7 +46,8 @@ describe("turborepoConfiguration", () => {
     // The build waits for the type check, which writes into .next too.
     expect(tasks.build!.dependsOn).toEqual(["type-check"]);
     expect(tasks["test:end-to-end"]!.passThroughEnv).toEqual(["PORT"]);
-    expect(tasks.development).toEqual({ cache: false, persistent: true });
+    expect(tasks["development:start"]).toEqual({ cache: false, persistent: true });
+    expect(tasks.development).toBeUndefined();
     expect(tasks.lint!.inputs).toContain("src/**");
   });
 });

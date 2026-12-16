@@ -22,11 +22,11 @@ turbo.json
 
 ## Kinds
 
-| Kind                  | Code      | Tasks                                                                                                                                                                                  |
-| --------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `library`             | `source/` | `format:check`, `lint`, `type-check`, `test:unit` (caches `coverage/`), `test:benchmark` (never cached), `documentation`, `build` (`distribution/`, test files left out of its inputs) |
-| `next-js-application` | `src/`    | the same checks, `build` (`.next/`, `NEXT_PUBLIC_*` in the cache key), `test:end-to-end` (after `build`), `development` and `start` (persistent, never cached)                         |
-| `node`                | `source/` | the checks, without a build                                                                                                                                                            |
+| Kind                  | Code      | Tasks                                                                                                                                                                                        |
+| --------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `library`             | `source/` | `format:check`, `lint`, `type-check`, `test:unit` (caches `coverage/`), `test:benchmark` (never cached), `documentation:build`, `build` (`distribution/`, test files left out of its inputs) |
+| `next-js-application` | `src/`    | the same checks, `build` (`.next/`, `NEXT_PUBLIC_*` in the cache key), `test:end-to-end` (after `build`), `development:start` and `start` (persistent, never cached)                         |
+| `node`                | `source/` | the checks, without a build                                                                                                                                                                  |
 
 Every kind turns on signed remote caching (`remoteCache.signature`). Set `TURBO_TOKEN`, `TURBO_TEAM` and `TURBO_REMOTE_CACHE_SIGNATURE_KEY` to use it.
 
@@ -45,4 +45,4 @@ Every kind turns on signed remote caching (`remoteCache.signature`). Set `TURBO_
 
 ## License
 
-Licença Sharadox de Código Aberto, versão 0.1.0. See [português](LICENCA.md) (the binding text) and the [English translation](LICENSE.md).
+Licença de Código Aberto Sharadox (Sharadox Open Source License), versão 0.3.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience.

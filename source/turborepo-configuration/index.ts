@@ -16,7 +16,7 @@ const commonTasks = (code: string): Record<string, TurborepoTask> => ({
   "type-check": { inputs: [`${code}/**`, "*.ts", "tsconfig*.json"] },
   "test:unit": { inputs: [`${code}/**`, "vitest.config.ts", "tsconfig*.json"], outputs: ["coverage/**"] },
   "test:benchmark": { inputs: [`${code}/**`, "vitest.config.ts"], cache: false },
-  documentation: {
+  "documentation:build": {
     inputs: [`${code}/**`, "typedoc.json", "tsconfig*.json", "README.md"],
     outputs: ["documentation/**"],
   },
@@ -64,7 +64,7 @@ export function turborepoConfiguration(kind: ProjectKind): TurborepoConfiguratio
           // The port the test server listens on: each CI runner on a shared machine sets its own.
           passThroughEnv: ["PORT"],
         },
-        development: { cache: false, persistent: true },
+        "development:start": { cache: false, persistent: true },
         start: { cache: false, persistent: true },
       },
     };
