@@ -30,6 +30,15 @@ describe("turborepoConfiguration", () => {
     });
   });
 
+  test("a library's visual tests run its fixtures from the source, each test server on its own port", () => {
+    expect(turborepoConfiguration("library").tasks["test:end-to-end"]).toEqual({
+      inputs: ["source/**", "playwright.config.ts"],
+      outputs: ["test-results/**"],
+      passThroughEnv: ["PORT"],
+    });
+    expect(turborepoConfiguration("node").tasks["test:end-to-end"]).toBeUndefined();
+  });
+
   test("a Node tool has no build", () => {
     expect(turborepoConfiguration("node").tasks.build).toBeUndefined();
   });

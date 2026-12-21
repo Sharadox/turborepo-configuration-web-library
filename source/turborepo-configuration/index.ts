@@ -75,6 +75,12 @@ export function turborepoConfiguration(kind: ProjectKind): TurborepoConfiguratio
       inputs: ["source/**", "script/**", "tsconfig*.json", "package.json", ...TESTS],
       outputs: ["distribution/**"],
     };
+    // Visual tests of a library's pieces: their fixtures served from the source (no build first).
+    tasks["test:end-to-end"] = {
+      inputs: ["source/**", "playwright.config.ts"],
+      outputs: ["test-results/**"],
+      passThroughEnv: ["PORT"],
+    };
   }
   return { ...base, tasks };
 }
