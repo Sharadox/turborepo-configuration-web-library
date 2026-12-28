@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/turborepo-configuration-web-library`, newest first.
 
+## 0.1.6
+
+Libraries get a test:end-to-end task: the visual tests of their pieces' fixtures, served from the source, with PORT passed through.
+
 ## 0.1.5
 
 Actions named by their verb: the tasks follow the scripts' new names, `documentation` → `documentation:build` and `development` → `development:start` (inputs, outputs and settings unchanged).
